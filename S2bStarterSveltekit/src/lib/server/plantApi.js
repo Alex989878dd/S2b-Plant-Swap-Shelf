@@ -47,3 +47,13 @@ export async function deletePlant(id) {
 	if (!res.ok) throw new Error('Could not delete plant');
 	return true;
 }
+
+// Gets a single plant from Express by its ID.
+export async function fetchPlant(id) {
+	const res = await fetch(`${API_URL}/api/plants/${id}`);
+
+	if (res.status === 404) return null;
+	if (!res.ok) throw new Error('Could not load plant');
+
+	return res.json();
+}

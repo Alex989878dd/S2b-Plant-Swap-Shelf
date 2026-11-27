@@ -66,7 +66,9 @@
 
 	{#each data.plants as plant (plant.id)}
 		<div class="plant-card">
-			<strong>{plant.name}</strong>
+			<strong>
+				<a href="/shelf/{plant.id}">{plant.name}</a>
+			</strong>
 			<p>{plant.species}</p>
 			<p>Light needs: {plant.lightNeeds}</p>
 			<p>Status: {plant.swapped ? "Swapped" : "Available"}</p>
