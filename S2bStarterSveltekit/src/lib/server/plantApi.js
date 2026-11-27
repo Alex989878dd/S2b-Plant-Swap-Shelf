@@ -2,10 +2,13 @@ import { PLANT_API_URL } from '$app/env/private';
 
 const API_URL = PLANT_API_URL;
 
-// Gets all plants from Express.
-export async function fetchPlants() {
-	const res = await fetch(`${API_URL}/api/plants`);
+// Gets all plants or filters them by light needs.
+export async function fetchPlants(light) {
+	const query = light ? `?light=${encodeURIComponent(light)}` : '';
+	const res = await fetch(`${API_URL}/api/plants${query}`);
+
 	if (!res.ok) throw new Error('Could not load plants');
+
 	return res.json();
 }
 

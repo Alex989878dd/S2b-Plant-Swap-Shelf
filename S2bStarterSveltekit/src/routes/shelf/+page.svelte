@@ -1,26 +1,26 @@
 <script>
-	import { invalidateAll } from '$app/navigation';
+	import { invalidateAll } from "$app/navigation";
 
 	let { data } = $props();
 
-	let name = $state('');
-	let species = $state('');
-	let lightNeeds = $state('medium');
+	let name = $state("");
+	let species = $state("");
+	let lightNeeds = $state("medium");
 
 	// Adds a new plant to the shelf.
 	async function addPlant(event) {
 		event.preventDefault();
 
-		const res = await fetch('/api/plants', {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ name, species, lightNeeds })
+		const res = await fetch("/api/plants", {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ name, species, lightNeeds }),
 		});
 
 		if (res.ok) {
-			name = '';
-			species = '';
-			lightNeeds = 'medium';
+			name = "";
+			species = "";
+			lightNeeds = "medium";
 			await invalidateAll();
 		}
 	}
@@ -28,9 +28,9 @@
 	// Toggles the swapped status.
 	async function toggleSwapped(plant) {
 		const res = await fetch(`/api/plants/${plant.id}`, {
-			method: 'PATCH',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ swapped: !plant.swapped })
+			method: "PATCH",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ swapped: !plant.swapped }),
 		});
 
 		if (res.ok) await invalidateAll();
@@ -39,7 +39,7 @@
 	// Removes a plant from the shelf.
 	async function deletePlant(id) {
 		const res = await fetch(`/api/plants/${id}`, {
-			method: 'DELETE'
+			method: "DELETE",
 		});
 
 		if (res.ok) await invalidateAll();
@@ -56,20 +56,26 @@
 
 	<h2>Available plants</h2>
 
+	<!-- Filter plants by their light requirements. -->
+	<nav class="filters">
+		<a href="/shelf">All</a>
+		<a href="/shelf?light=low">Low</a>
+		<a href="/shelf?light=medium">Medium</a>
+		<a href="/shelf?light=bright">Bright</a>
+	</nav>
+
 	{#each data.plants as plant (plant.id)}
 		<div class="plant-card">
 			<strong>{plant.name}</strong>
 			<p>{plant.species}</p>
 			<p>Light needs: {plant.lightNeeds}</p>
-			<p>Status: {plant.swapped ? 'Swapped' : 'Available'}</p>
+			<p>Status: {plant.swapped ? "Swapped" : "Available"}</p>
 
 			<button onclick={() => toggleSwapped(plant)}>
-				{plant.swapped ? 'Mark available' : 'Mark swapped'}
+				{plant.swapped ? "Mark available" : "Mark swapped"}
 			</button>
 
-			<button onclick={() => deletePlant(plant.id)}>
-				Delete
-			</button>
+			<button onclick={() => deletePlant(plant.id)}> Delete </button>
 		</div>
 	{:else}
 		<p>No plants on the shelf yet.</p>
@@ -130,5 +136,11 @@
 
 	button {
 		cursor: pointer;
+	}
+
+	.filters {
+		display: flex;
+		gap: 1rem;
+		margin-bottom: 1rem;
 	}
 </style>
