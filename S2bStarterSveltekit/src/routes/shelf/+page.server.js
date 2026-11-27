@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { fetchPlants } from '$lib/server/plantApi.js';
+import { fetchPlants } from '#lib/server/plantApi.js';
 
 // Loads plants from the Express API.
 export async function load() {

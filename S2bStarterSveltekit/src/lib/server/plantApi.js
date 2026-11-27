@@ -1,6 +1,6 @@
-import { env } from '$env/dynamic/private';
+import { PLANT_API_URL } from '$app/env/private';
 
-const API_URL = env.PLANT_API_URL;
+const API_URL = PLANT_API_URL;
 
 // Gets all plants from Express.
 export async function fetchPlants() {
