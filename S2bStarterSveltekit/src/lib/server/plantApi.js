@@ -1,0 +1,46 @@
+import { env } from '$env/dynamic/private';
+
+const API_URL = env.PLANT_API_URL;
+
+// Gets all plants from Express.
+export async function fetchPlants() {
+	const res = await fetch(`${API_URL}/api/plants`);
+	if (!res.ok) throw new Error('Could not load plants');
+	return res.json();
+}
+
+// Creates a new plant.
+export async function createPlant(data) {
+	const res = await fetch(`${API_URL}/api/plants`, {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify(data)
+	});
+
+	if (!res.ok) throw new Error('Could not create plant');
+	return res.json();
+}
+
+// Updates the swapped status.
+export async function updatePlant(id, changes) {
+	const res = await fetch(`${API_URL}/api/plants/${id}`, {
+		method: 'PATCH',
+		headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify(changes)
+	});
+
+	if (res.status === 404) return null;
+	if (!res.ok) throw new Error('Could not update plant');
+	return res.json();
+}
+
+// Deletes a plant by its ID.
+export async function deletePlant(id) {
+	const res = await fetch(`${API_URL}/api/plants/${id}`, {
+		method: 'DELETE'
+	});
+
+	if (res.status === 404) return false;
+	if (!res.ok) throw new Error('Could not delete plant');
+	return true;
+}
