@@ -1,31 +1,29 @@
-# S2bStarterExpress
+# Plant Swap Shelf — Express API
 
-The Express API for the Sketch Gallery. It is the only program that talks to MongoDB, through Mongoose. The SvelteKit app (`S2bStarterSveltekit`) talks to this.
+The Express API handles plant data and connects to MongoDB Atlas using Mongoose.
 
-## Run it
+## Running the server
 
-```
-npm install
-cp .env.example .env     # then edit .env: your connection string and database name
-npm run dev
-```
+1. Run `npm install`.
+2. Create a `.env` file using `.env.example`.
+3. Set `MONGODB_URI` and `PORT`.
+4. Run `npm run dev`.
 
-It listens on http://localhost:3001.
+The server runs on http://localhost:3001.
 
-## Where things are
+## API routes
 
-| File | What it does |
-|---|---|
-| `index.js` | Connects to MongoDB (using `MONGODB_URI` from `.env`), then the four routes. Each route checks the request, calls one function from `lib/sketchData.js`, and sends a status code. |
-| `lib/sketchData.js` | The database work: `getAll`, `create`, `update`, `remove`. |
-| `models/Sketch.js` | The schema (the shape of a sketch) and the model. The model's name decides the collection name. |
-| `.env` | Secret settings. Not committed. `.env.example` lists the names. |
+| Method | Route | Purpose |
+| --- | --- | --- |
+| GET | /api/plants | List all plants |
+| GET | /api/plants?light=low | Filter plants by light needs |
+| GET | /api/plants/:id | Get an individual plant |
+| POST | /api/plants | Add a plant |
+| PATCH | /api/plants/:id | Update the swapped status |
+| DELETE | /api/plants/:id | Delete a plant |
 
-## Routes
+## Main files
 
-| Method | Path | Success |
-|---|---|---|
-| GET | `/api/sketches` | 200 and the list |
-| POST | `/api/sketches` | 201 and the new sketch |
-| PATCH | `/api/sketches/:id` | 200 and the updated sketch |
-| DELETE | `/api/sketches/:id` | 204 |
+- `index.js` — API routes and database connection.
+- `models/Plant.js` — plant schema and Mongoose model.
+- `lib/plantData.js` — database operations.

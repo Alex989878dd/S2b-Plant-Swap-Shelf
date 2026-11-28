@@ -1,33 +1,22 @@
-# S2bStarterSveltekit
+# Plant Swap Shelf — SvelteKit
 
-The SvelteKit app for the Sketch Gallery. It never talks to MongoDB, and the browser never talks to Express. The browser calls this app's own routes, and this app calls the Express API (`S2bStarterExpress`).
+The SvelteKit application provides the user interface and communicates with the Express API.
 
-## Run it
+## Running the application
 
-Start `S2bStarterExpress` first, then:
+1. Run `npm install`.
+2. Create a `.env` file using `.env.example`.
+3. Set `PLANT_API_URL` to `http://localhost:3001`.
+4. Run `npm run dev`.
 
-```
-npm install
-cp .env.example .env     # SKETCH_API_URL is the address of the Express API
-npm run dev
-```
+The application runs on http://localhost:5173.
 
-Open http://localhost:5173
+## Main features
 
-## Where things are
+- View and add plants.
+- Mark plants as swapped or available.
+- Delete plants.
+- Filter plants by light needs.
+- View individual plant details.
 
-| File | What it does |
-|---|---|
-| `src/routes/gallery/+page.server.js` | `load()`: gets the list of sketches from Express before the page is sent. |
-| `src/routes/gallery/+page.svelte` | The page: the list, the add form, the star and ✕ buttons. Each button does a `fetch()` to this app's own `/api/sketches` routes. |
-| `src/routes/api/sketches/+server.js` | Add a sketch (POST). Forwards to Express. |
-| `src/routes/api/sketches/[id]/+server.js` | Change (PATCH) or delete (DELETE) one sketch. Forwards to Express. |
-| `src/lib/server/sketchApi.js` | The only file that calls Express. |
-| `src/env.js` | Lists the variables from `.env` the app may use. |
-| `src/routes/+error.svelte` | The page shown when `load()` calls `error()`. |
-
-## The flow
-
-```
-page button → fetch('/api/sketches/...') → [id]/+server.js → sketchApi.js → Express → MongoDB
-```
+The Express API must be running in a separate terminal.

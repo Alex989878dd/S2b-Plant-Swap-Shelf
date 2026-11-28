@@ -1,9 +1,13 @@
+<svelte:head>
+	<title>Plant Swap Shelf</title>
+</svelte:head>
+
 <main>
-	<h1>Sketch Gallery</h1>
-	<p>
-		A SvelteKit app that talks to a separate Express API, which saves to MongoDB.
-	</p>
-	<p><a href="/gallery">→ View the Sketch Gallery</a></p>
+	<h1>Plant Swap Shelf</h1>
+
+	<p>Discover, share and swap plants with others.</p>
+
+	<a href="/shelf">View the Plant Shelf →</a>
 </main>
 
 <style>
